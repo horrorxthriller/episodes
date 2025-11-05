@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Episode 1</title>
+  <style>
+    html,body { margin:0; height:100%; background:#000; }
+    iframe { width:100%; height:100%; border:0; display:block; background:#000; }
+    .fallback {display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:#fff;font-family:sans-serif;text-align:center;padding:20px}
+    .fallback a{margin-top:12px;display:inline-block;padding:10px 16px;background:#007bff;color:#fff;text-decoration:none;border-radius:8px}
+  </style>
+</head>
+<body>
+  <iframe id="player"
+          src="https://swift.multiquality.click/embed/RVfUPCSu9PFy7nx"
+          allow="autoplay; fullscreen"
+          allowfullscreen></iframe>
+
+  <div id="fallback" class="fallback" style="display:none">
+    <p>This video can’t be embedded here, but you can open it in a new tab.</p>
+    <a id="openLink"
+       href="https://swift.multiquality.click/embed/RVfUPCSu9PFy7nx"
+       target="_blank" rel="noopener">Open Episode</a>
+  </div>
+
+  <script>
+    const iframe = document.getElementById('player');
+    const fallback = document.getElementById('fallback');
+    function checkBlocked(){
+      let blocked = false;
+      try {
+        const d = iframe.contentDocument;
+        if (!d || !d.body || !d.body.innerHTML.trim()) blocked = true;
+      } catch(e){ blocked = true; }
+      if (blocked){ iframe.style.display='none'; fallback.style.display='flex'; }
+    }
+    setTimeout(checkBlocked, 800);
+    setTimeout(checkBlocked, 2000);
+  </script>
+</body>
+</html>
